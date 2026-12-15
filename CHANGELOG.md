@@ -92,8 +92,9 @@ scope and receives its changes when its release date is set.
   with a different executor.
 - Change context: runs started from a GitHub issue, a local issue file or issue text, stored as
   hashed snapshots, and an allowlisted, frozen view of the code under change with
-  `--source` and `--compare feature|working-tree|pr|last-passed`, secret scanning before any
-  read and separate analyzed and executed versions in the report.
+  `--source` and `--compare feature|working-tree|pr|last-passed`, denied paths that
+  are never read, exclusion of files with a possible secret after a `gitleaks` scan, and
+  separate analyzed and executed versions in the report.
 - Autonomous mode: `lastro schedule` with Windows Task Scheduler or cron, post-deploy triggers
   from GitHub Actions, headless `lastro autonomous run`, a durable per-profile queue, a
   deterministic comparison with the previous comparable run, an autonomous report and

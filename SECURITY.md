@@ -69,9 +69,10 @@ is not a guarantee.
   [`test_catalog_outside_package_and_not_served`](tests/demo/test_catalog_consistency.py)
 - The built wheel contains no test files and no defect catalog. Test:
   [`test_wheel_contains_package_data`](tests/demo/test_packaging.py)
-- Writes are denied until the tenant is verified and while the write lock is held, and
-  destructive operations are denied. Test:
+- Writes are denied until the tenant is verified and while the write lock is held. Test:
   [`test_auth_session_and_write_lock`](tests/unit/test_browser_policy.py)
+- Delete operations are denied even when a profile rule allows every action. Test:
+  [`test_config_and_policy_first_match`](tests/unit/test_browser_policy.py)
 - A write started after a run is stopped by a limit never reaches the target system. Test:
   [`test_write_after_limit_never_reaches_demo`](tests/integration/test_browser_execution_limits.py)
 - An approved write is executed exactly once, even when five retries race for it. Test:
