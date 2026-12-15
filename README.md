@@ -46,7 +46,7 @@ An AI agent with a browser can find real defects, but it can also change data it
 | Evidence and reports | Structured findings with provenance, criteria that need positive evidence, a Markdown report and bug drafts per run, `lastro report verify` and a sanitized public export. |
 | Independent verification | Each suspected finding is replayed in fresh child runs that never see the explorer's reasoning, optionally with a different executor. |
 | Persistent memory | Typed facts with provenance, staleness and contested values, reused by later runs within a fixed budget and reviewed with `lastro knowledge`. |
-| Change context | A frozen, allowlisted view of the code under change (`--source`, `--compare`), with secret scanning before anything is read. |
+| Change context | A frozen, allowlisted view of the code under change (`--source`, `--compare`), where denied paths are never read and files with a possible secret are excluded. |
 | Knowledge sources | Local Markdown, text, HTML and PDF documentation indexed with a local embedding model and returned as cited passages. |
 | Observability | Opt-in OpenTelemetry traces exported to Langfuse, with allowlisted and redacted attributes. |
 | Evaluation | A reproducible harness that compares the full harness against a bare-agent baseline and one-at-a-time ablations on the bundled demo. |

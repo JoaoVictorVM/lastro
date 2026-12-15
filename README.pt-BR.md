@@ -48,7 +48,7 @@ Um agente de IA com um navegador consegue encontrar defeitos reais, mas também 
 | Evidências e relatórios | Findings estruturados com proveniência, critérios que exigem evidência positiva, relatório em Markdown e rascunhos de bug por run, `lastro report verify` e exportação pública sanitizada. |
 | Verificação independente | Cada finding suspeito é reproduzido em runs filhas novas que nunca veem o raciocínio do explorador, opcionalmente com outro executor. |
 | Memória persistente | Fatos tipados com proveniência, defasagem e valores contestados, reaproveitados por runs seguintes dentro de um orçamento fixo e revisados com `lastro knowledge`. |
-| Contexto de mudança | Uma visão congelada e com allowlist do código em mudança (`--source`, `--compare`), com varredura de segredos antes de qualquer leitura. |
+| Contexto de mudança | Uma visão congelada e com allowlist do código em mudança (`--source`, `--compare`), em que caminhos negados nunca são lidos e arquivos com possível segredo são excluídos. |
 | Fontes de conhecimento | Documentação local em Markdown, texto, HTML e PDF indexada com um modelo de embedding local e devolvida como trechos citados. |
 | Observabilidade | Traces OpenTelemetry opcionais exportados para o Langfuse, com atributos em allowlist e redigidos. |
 | Avaliação | Um harness reproduzível que compara o harness completo com um agente sem harness e com ablações uma a uma no demo embutido. |
