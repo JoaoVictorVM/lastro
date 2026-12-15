@@ -5,8 +5,9 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-No version has been released yet. The version sections below v0.1.0 are planned releases; they
-list the intended scope and contain no shipped changes until their release date is set.
+No version has been released yet. Every change below is on `main` and listed under
+`Unreleased`. The version sections after it are the planned release cuts: each one names its
+scope and receives its changes when its release date is set.
 
 ## [Unreleased]
 
@@ -81,6 +82,29 @@ list the intended scope and contain no shipped changes until their release date 
   path as `lastro approve`, a durable ledger that reserves every model call against the run
   and suite cost caps before sending it, partial reports on `limit_reached (cost_cap)`, and
   per-attempt model telemetry with tokens, cost and latency.
+- Policy-enforced browser tools: a run-scoped MCP stdio server with semantic browser tools,
+  policy decisions, audit events, screenshots and finding submissions, explicit write bindings,
+  provenance, tenant checks, network guards, pinned HTTPS auxiliary transport, authenticated
+  local tenant recovery and restrictive executor configuration with a Lastro-only tool hook.
+- Independent reproduction: suspected findings are replayed in fresh child runs that receive
+  only the preconditions, steps and expected result, with immutable verdicts such as
+  `confirmed (2/2)` or `not reproduced`, `lastro run reproduce` and a `cross` mode that verifies
+  with a different executor.
+- Change context: runs started from a GitHub issue, a local issue file or issue text, stored as
+  hashed snapshots, and an allowlisted, frozen view of the code under change with
+  `--source` and `--compare feature|working-tree|pr|last-passed`, secret scanning before any
+  read and separate analyzed and executed versions in the report.
+- Autonomous mode: `lastro schedule` with Windows Task Scheduler or cron, post-deploy triggers
+  from GitHub Actions, headless `lastro autonomous run`, a durable per-profile queue, a
+  deterministic comparison with the previous comparable run, an autonomous report and
+  summaries to Slack, Microsoft Teams or SMTP, plus a scripted demo mission on every push to
+  `main`.
+
+### Changed
+
+- README rewritten to describe the implemented features, with a Brazilian Portuguese
+  translation in `README.pt-BR.md`. Login, run history and backup details moved to
+  `docs/authentication.md` and `docs/run-history.md`.
 
 ## [1.0.0] - Planned
 
@@ -124,15 +148,3 @@ Planned scope: walking skeleton. The changes listed under `Unreleased` will move
 v0.1.0 is released.
 
 [Unreleased]: https://github.com/JoaoVictorVM/lastro/commits/main
-
-
-## Browser tooling
-
-- Add a run-scoped MCP stdio server with semantic browser tools, policy decisions,
-  audit events, screenshots and finding submissions.
-- Enforce explicit write bindings, record provenance, tenant checks and network guards.
-- Add pinned HTTPS auxiliary transport, authenticated local tenant recovery and
-  restrictive executor configuration with a Lastro-only tool hook.
-- Keep clarification and executor-driven mission orchestration
-  unavailable until their respective integrations are installed. Agent prompt-injection
-  behavior and actual executor permission denials remain separate acceptance checks.
