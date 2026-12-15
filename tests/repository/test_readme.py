@@ -9,6 +9,7 @@ from lastro.cli.app import app
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 README = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+README_PT = (REPO_ROOT / "README.pt-BR.md").read_text(encoding="utf-8")
 GIF_LINK = re.compile(r"!\[[^\]]*\]\((docs/assets/[^)]+\.gif)\)")
 LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)")
 MAX_GIF_BYTES = 8 * 1024 * 1024
@@ -17,6 +18,7 @@ QUICKSTART_TOOLS = {"git", "cd", "uv", "lastro"}
 REQUIRED_SECTIONS = (
     "## What Lastro guarantees / does not guarantee",
     "## Quickstart",
+    "## First mission",
     "## Architecture",
     "## Evaluation results",
     "## Supported executors",
@@ -84,11 +86,11 @@ def test_quickstart_lastro_commands_exist(command: str) -> None:
     assert result.exit_code == 0, result.output
 
 
-def test_quickstart_states_full_mission_is_not_available() -> None:
-    text = section("## Quickstart")
-
-    assert "not available yet" in text
-    assert "(#roadmap)" in text
+def test_quickstart_leads_to_first_mission() -> None:
+    assert "(#first-mission)" in section("## Quickstart")
+    mission = section("## First mission")
+    for executor in ("Claude Code", "Codex", "Native"):
+        assert f"**{executor}:**" in mission, executor
 
 
 def gif_duration_seconds(data: bytes) -> float:
@@ -161,12 +163,13 @@ def test_evaluation_status_is_truthful() -> None:
 def test_supported_executors_mark_planned_ones() -> None:
     text = section("## Supported executors")
 
-    assert "Claude Code" in text
+    assert "| Claude Code | Available" in text
     assert "| Codex | Available" in text
 
 
 @pytest.mark.parametrize(
-    "document", ["README.md", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md"]
+    "document",
+    ["README.md", "README.pt-BR.md", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md"],
 )
 def test_required_links_resolve(document: str) -> None:
     markdown = (REPO_ROOT / document).read_text(encoding="utf-8")
@@ -183,3 +186,28 @@ def test_required_links_resolve(document: str) -> None:
     if document == "README.md":
         for required in ("(#roadmap)", "(LICENSE)", "(SECURITY.md)"):
             assert required in markdown, required
+
+
+def headings(markdown: str) -> list[str]:
+    return re.findall(r"^#{2,3} .+$", markdown, flags=re.MULTILINE)
+
+
+def file_links(markdown: str) -> set[str]:
+    return {
+        target.partition("#")[0]
+        for target in LINK.findall(markdown) + GIF_LINK.findall(markdown)
+        if not target.startswith("#")
+    }
+
+
+def test_readmes_link_to_each_other() -> None:
+    assert "[Português (Brasil)](README.pt-BR.md)" in README
+    assert "[English](README.md)" in README_PT
+
+
+def test_portuguese_readme_mirrors_english_structure() -> None:
+    assert README_PT.splitlines()[0] == "# Lastro"
+    assert len(headings(README_PT)) == len(headings(README))
+    assert file_links(README_PT) - {"README.md"} == file_links(README) - {"README.pt-BR.md"}
+    assert code_blocks(README_PT, "bash") == code_blocks(README, "bash")
+    assert "(v0.1.0, unreleased)" in README_PT

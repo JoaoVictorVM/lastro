@@ -1,9 +1,35 @@
 [project]
 name = "lastro"
 version = "0.1.0"
-description = "Agente de exploração de sistemas web com políticas, histórico auditável e evidências."
+description = "Open-source harness for supervised, evidence-backed exploratory testing of web apps by AI agents."
 readme = "README.md"
 requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Joao Victor Ventura Martins" }]
+keywords = [
+    "ai-agents",
+    "exploratory-testing",
+    "qa",
+    "test-automation",
+    "llm",
+    "mcp",
+    "playwright",
+    "claude-code",
+    "codex",
+    "langgraph",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
 dependencies = [
     "faker>=40.44.0",
     "fastapi>=0.162.0",
@@ -20,6 +46,13 @@ dependencies = [
     "tzdata>=2026.6",
     "uvicorn>=0.54.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/JoaoVictorVM/lastro"
+Documentation = "https://github.com/JoaoVictorVM/lastro/tree/main/docs"
+Repository = "https://github.com/JoaoVictorVM/lastro"
+Issues = "https://github.com/JoaoVictorVM/lastro/issues"
+Changelog = "https://github.com/JoaoVictorVM/lastro/blob/main/CHANGELOG.md"
 
 [project.scripts]
 lastro = "lastro.cli.app:main"

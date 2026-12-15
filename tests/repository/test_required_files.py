@@ -9,6 +9,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CORE_FILES = (
     "README.md",
+    "README.pt-BR.md",
     "LICENSE",
     "NOTICE",
     "THIRD_PARTY_NOTICES.md",

@@ -58,6 +58,9 @@ allowlist policy in [SECURITY.md](SECURITY.md).
 ## Language policy
 
 - Public documentation, issue and pull request templates and custom CI messages are in English.
+- `README.md` is canonical and `README.pt-BR.md` is its Brazilian Portuguese translation. A
+  change to one README must be mirrored in the other in the same pull request; the repository
+  tests check that both keep the same sections and valid links.
 - English is the canonical language for new public CLI messages and CLI documentation. Some
   existing CLI messages are in Portuguese; they stay as they are for compatibility until they
   are migrated in a dedicated change.
@@ -66,10 +69,18 @@ allowlist policy in [SECURITY.md](SECURITY.md).
 
 ## Adding a QA heuristic skill
 
-QA heuristic skills are part of the mission intake work on the [roadmap](README.md#roadmap) and
-do not exist in the repository yet. Until the skill layout lands, propose a heuristic through a
-feature request issue describing the heuristic, the kind of defect it targets and how a tester
-would recognize a finding.
+QA heuristics live in the executor-neutral skill bundle in `src/lastro/skills/`. Every run
+records the bundle content hash, so a heuristic change is a versioned change of the bundle. To
+add one:
+
+1. Add the identifier to `Heuristic` in `src/lastro/mission/models.py`.
+2. Add a `## \`<identifier>\`` section to `src/lastro/skills/qa-heuristics.md` describing what
+   to exercise and how the agent records the check with `record_test_check`.
+3. Update the tests that list the heuristics (search `tests/` for an existing identifier such
+   as `persistence_after_reload`) and run the whole suite.
+4. Describe the kind of defect the heuristic targets in the pull request.
+
+If you are unsure whether a heuristic belongs in the bundle, open a feature request issue first.
 
 ## Adding a seeded defect to the demo
 

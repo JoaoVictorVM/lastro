@@ -36,9 +36,11 @@ Lastro lets an AI agent explore a web application that may hold real data. The m
   not go through Lastro.
 - **Supply chain.** Dependencies, pre-commit hooks and CI actions could be tampered with.
 
-Today the repository addresses leakage (ignore policy, secret scanning, private data root
-outside the repository) and pins hook and action revisions. Controls on agent actions are
-planned and are not guarantees yet.
+The repository addresses leakage (ignore policy, secret scanning, private data root outside
+the repository) and pins hook and action revisions. Agent actions go through a
+policy-enforcing tool server with explicit write bindings, tenant verification, network guards,
+human approval gates and execution limits. Only the controls listed below are guarantees,
+because only those are demonstrated by tests.
 
 ## Guarantees demonstrated by tests
 
@@ -67,14 +69,33 @@ is not a guarantee.
   [`test_catalog_outside_package_and_not_served`](tests/demo/test_catalog_consistency.py)
 - The built wheel contains no test files and no defect catalog. Test:
   [`test_wheel_contains_package_data`](tests/demo/test_packaging.py)
+- Writes are denied until the tenant is verified and while the write lock is held, and
+  destructive operations are denied. Test:
+  [`test_auth_session_and_write_lock`](tests/unit/test_browser_policy.py)
+- A write started after a run is stopped by a limit never reaches the target system. Test:
+  [`test_write_after_limit_never_reaches_demo`](tests/integration/test_browser_execution_limits.py)
+- An approved write is executed exactly once, even when five retries race for it. Test:
+  [`test_concurrent_retries_execute_once`](tests/unit/test_approval_gate.py)
+- A forged, tampered or malformed approval proof is rejected. Test:
+  [`test_tampered_or_forged_proof_is_rejected`](tests/unit/test_approval_proof.py)
+- The generated Claude Code hook allows only the Lastro tool catalog and denies shell, local
+  file and other browser tools. Test:
+  [`test_executor_hook_blocks_other_browser_tools_and_local_files`](tests/unit/test_browser_policy.py)
+- `lastro report verify` exits with code 2 when a run artifact changed after the report was
+  built. Test: [`test_verify_tampered_evidence_exits_two`](tests/integration/test_cli_report.py)
+- Change context never reads a denied path such as `appsettings` files. Test:
+  [`test_appsettings_is_denied_before_read`](tests/integration/test_change_context_security.py)
 
 ## Non-guarantees
 
 - Lastro cannot prevent an executor configured without the provided permission rules from
   reaching the target system by other means.
-- Lastro does not yet enforce policies on browser actions, require human approval for
-  sensitive actions or limit run duration and cost. These controls are planned; until they are
-  released, do not point an agent at a system whose data you cannot afford to change.
+- Policies, approvals and executor settings are controls inside Lastro, not operating system
+  isolation. They cover actions that go through the Lastro tool server only. Review the write
+  bindings of a profile before pointing an agent at a system whose data you cannot afford to
+  change.
+- Autonomous runs never approve actions, but they still act with the credentials of the
+  profile. Use a test account with the least access the mission needs.
 - Secret scanning detects known secret formats only. It cannot detect every credential, and it
   does not protect data that was committed before the scan was in place.
 - The ignore policy protects the paths it lists. Files saved under other names or locations are
